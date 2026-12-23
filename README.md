@@ -1,5 +1,3 @@
-## Identitas Mahasiswa
-
 - Nama : Abidah Syujana Putra
 - NIM : A11.2023.15333
 - Kelas : WD-04
