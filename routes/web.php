@@ -48,7 +48,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/histories/{id}', [HistoriesController::class, 'show'])->name('histories.show');
 
         // Tipe Pembayaran Management
-        Route::resource('tipe-pembayaran', TipePembayaranController::class);
+        Route::resource('tipe-pembayaran', TipePembayaranController::class)->only(['index', 'store', 'update', 'destroy']);
     });
 });
 
