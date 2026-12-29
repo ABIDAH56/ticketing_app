@@ -15,7 +15,7 @@ class OrderController extends Controller
 {
     public function index()
   {
-    $user = Auth::user() ?? \App\Models\User::first();
+    $user = Auth::user();
     $orders = Order::where('user_id', $user->id)->with('event')->orderBy('created_at', 'desc')->get();
     
     return view('orders.index', compact('orders'));
@@ -24,6 +24,7 @@ class OrderController extends Controller
   // show a specific order
   public function show(Order $order)
   {
+    abort_unless($order->user_id === Auth::id(), 403);
     $order->load('detailOrders.tiket', 'event');
     return view('orders.show', compact('order'));
   }
